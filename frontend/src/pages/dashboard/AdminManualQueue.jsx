@@ -106,7 +106,7 @@ const AdminManualQueue = () => {
       const res = await api.put('/admin-orders', body);
       const d = res.data || res;
       const selLabel = selectedIds.size > 0 ? `${selectedIds.size} selected` : 'all';
-      toast.success(`Sent ${selLabel} to 1Papi: ${d.placed ?? 0} placed, ${d.failed ?? 0} failed, ${d.skipped ?? 0} skipped`);
+      toast.success(`Sent ${selLabel} to 5stardata: ${d.placed ?? 0} placed, ${d.failed ?? 0} failed, ${d.skipped ?? 0} skipped`);
       await fetchManualOrders();
     } catch (err) {
       toast.error(err?.message || 'Retry failed');
@@ -142,7 +142,7 @@ const AdminManualQueue = () => {
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-white">Manual Queue</h1>
           <p className="text-dark-400 text-sm mt-0.5">
-            Orders awaiting manual fulfilment — select which to send, then tap Send to 1Papi
+            Orders awaiting manual fulfilment — select which to send, then tap Send to 5stardata
           </p>
         </div>
         <div className="flex gap-2 flex-wrap">
@@ -150,14 +150,14 @@ const AdminManualQueue = () => {
             onClick={retryOrders}
             disabled={retrying}
             className="flex items-center gap-1.5 text-sm px-4 py-2 rounded-xl bg-primary-600/10 border border-primary-600/30 text-primary-400 hover:bg-primary-600/20 transition-colors disabled:opacity-50"
-            title={someSelected ? `Send ${selectedIds.size} selected order(s) to 1Papi` : 'Send all pending orders to 1Papi'}
+            title={someSelected ? `Send ${selectedIds.size} selected order(s) to 5stardata` : 'Send all pending orders to 5stardata'}
           >
             {retrying ? <Loader2 className="w-4 h-4 animate-spin" /> : <Zap className="w-4 h-4" />}
             {retrying
               ? 'Sending...'
               : someSelected
-              ? `Send ${selectedIds.size} to 1Papi`
-              : 'Send All to 1Papi'}
+              ? `Send ${selectedIds.size} to 5stardata`
+              : 'Send All to 5stardata'}
           </button>
           {orders.length > 0 && (
             <button

@@ -231,11 +231,11 @@ const AdminPlans = () => {
       const response = await api.get('/auto-sync-plans');
       const d = response.data || response;
       toast.success(
-        `1Papi sync done: ${d.updated} plans updated, ${d.skipped ?? 0} unmatched`
+        `5stardata sync done: ${d.updated} plans updated, ${d.skipped ?? 0} unmatched`
       );
       await fetchPlans();
     } catch (error) {
-      toast.error(error?.message || '1Papi sync failed');
+      toast.error(error?.message || '5stardata sync failed');
     } finally {
       setSyncingPrices(false);
     }
@@ -281,10 +281,10 @@ const AdminPlans = () => {
             onClick={handleSyncPrices}
             loading={syncingPrices}
             disabled={syncingPrices}
-            title="Pull latest cost prices from 1Papi"
+            title="Pull latest cost prices from 5stardata"
           >
             <RefreshCw className={`w-4 h-4 mr-2 ${syncingPrices ? 'animate-spin' : ''}`} />
-            Sync 1Papi Prices
+            Sync 5stardata Prices
           </Button>
           <Button onClick={handleOpenCreate} size="md">
             <Plus className="w-4 h-4 mr-2" />
@@ -533,7 +533,7 @@ const AdminPlans = () => {
                   </label>
                   <div className="w-full bg-dark-800/40 border border-dark-700/50 rounded-lg px-4 py-2.5 text-dark-500 text-sm cursor-not-allowed select-none flex items-center justify-between">
                     <span>{formData.cost_price ? `GH₵${Number(formData.cost_price).toFixed(2)}` : '—'}</span>
-                    <span className="text-xs text-dark-600">Set by 1Papi sync</span>
+                    <span className="text-xs text-dark-600">Set by 5stardata sync</span>
                   </div>
                 </div>
               </div>

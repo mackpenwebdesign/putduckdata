@@ -1,7 +1,7 @@
 /**
  * 5stardata.site provider integration
- * Base URL: https://api.5stardata.site/api/v1
- * Auth: Authorization: Bearer <key>  (same key as ONEPAPI_API_KEY)
+ * Base URL: https://5stardata-api.tboyecreativesolu.workers.dev/api/v1
+ * Auth: Authorization: Bearer <key>
  *
  * Endpoints:
  *   GET  /api/v1/plans                → active data plans with reseller pricing
@@ -12,8 +12,10 @@
  */
 
 const BASE_URL =
-  process.env.FIVESTARDATA_API_URL || "https://api.5stardata.site/api/v1";
-const API_KEY = process.env.ONEPAPI_API_KEY;
+  process.env.FIVESTARDATA_API_URL ||
+  "https://5stardata-api.tboyecreativesolu.workers.dev/api/v1";
+// FIVESTARDATA_API_KEY is the canonical name; ONEPAPI_API_KEY kept as legacy fallback.
+const API_KEY = process.env.FIVESTARDATA_API_KEY || process.env.ONEPAPI_API_KEY;
 
 // --- minimal in-process rate limiting ---
 const _windows = new Map();
@@ -36,7 +38,7 @@ const _enforceLimit = (key, maxReq, windowMs) => {
 
 const request = async (endpoint, options = {}) => {
   if (!API_KEY) {
-    throw new Error("ONEPAPI_API_KEY environment variable is not configured");
+    throw new Error("FIVESTARDATA_API_KEY environment variable is not configured");
   }
 
   const isBuy = endpoint.startsWith("/buy");
@@ -197,7 +199,7 @@ export const checkOrderStatus = async (reference) => {
  */
 export const setWebhookUrl = async (webhookUrl) => {
   if (!API_KEY) {
-    throw new Error("ONEPAPI_API_KEY environment variable is not configured");
+    throw new Error("FIVESTARDATA_API_KEY environment variable is not configured");
   }
 
   const controller = new AbortController();

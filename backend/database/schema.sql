@@ -224,7 +224,7 @@ INSERT INTO system_settings (setting_key, setting_value, description) VALUES
   ('max_login_attempts',           '5',     'Failed attempts before lockout'),
   ('lockout_duration_minutes',     '15',    'Lockout duration in minutes'),
   ('password_reset_expiry_minutes','15',       'Password reset token expiry'),
-  ('data_provider',                '"1papi"',   'Active data fulfilment provider')
+  ('data_provider',                '"5stardata"',   'Active data fulfilment provider')
 ON CONFLICT (setting_key) DO NOTHING;
 
 -- ============================================================

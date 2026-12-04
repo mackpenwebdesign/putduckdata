@@ -1,6 +1,6 @@
 # Put Duck Data
 
-A Ghana data bundle reseller platform. Customers buy MTN, AirtelTigo, and Telecel data bundles, fund wallets via Paystack MoMo, and resellers earn commissions on referrals. Data delivery is fully automated via the 1Papi provider API.
+A Ghana data bundle reseller platform. Customers buy MTN, AirtelTigo, and Telecel data bundles, fund wallets via Paystack MoMo, and resellers earn commissions on referrals. Data delivery is fully automated via the 5stardata provider API.
 
 ---
 
@@ -11,7 +11,7 @@ A Ghana data bundle reseller platform. Customers buy MTN, AirtelTigo, and Telece
 | Frontend | React 18 + Vite, TailwindCSS |
 | Backend | Node.js 20+, Express |
 | Database | Neon PostgreSQL (serverless) |
-| Provider | 1Papi (`https://www.1papi.com/api/v1`) |
+| Provider | 5stardata (`https://5stardata-api.tboyecreativesolu.workers.dev/api/v1`) |
 | Payments | Paystack (Mobile Money) |
 | Deployment | Vercel |
 
@@ -30,7 +30,7 @@ Put Duck Data/
 │   │   └── index.js   # Express app + all routes
 │   ├── handlers/      # One file per API endpoint
 │   ├── utils/
-│   │   ├── onepapi.js        # 1Papi provider integration
+│   │   ├── fivestardata.js        # 5stardata provider integration
 │   │   ├── db.js             # Neon DB connection
 │   │   ├── auth.js           # JWT authentication
 │   │   ├── email.js          # Nodemailer (SMTP)
@@ -59,7 +59,7 @@ DATABASE_URL=your_neon_connection_string
 JWT_SECRET=your_secret_key
 PAYSTACK_SECRET_KEY=sk_live_...
 PAYSTACK_PUBLIC_KEY=pk_live_...
-ONEPAPI_API_KEY=sk_live_...
+FIVESTARDATA_API_KEY=sk_live_...
 FRONTEND_URL=https://yourdomain.com
 ```
 
@@ -74,7 +74,7 @@ cd backend && node scripts/create-admin.js
 # Override via env: ADMIN_EMAIL=you@email.com ADMIN_PASSWORD=YourPass node scripts/create-admin.js
 ```
 
-### 5. Sync plans from 1Papi
+### 5. Sync plans from 5stardata
 ```bash
 cd backend && node scripts/sync-provider-prices-v2.js
 ```
@@ -137,7 +137,7 @@ All routes are prefixed with `/api/`.
 | ALL | `/admin-plans-manage` | CRUD data plans |
 | ALL | `/admin-users-manage` | CRUD users |
 | ALL | `/admin-site-settings` | Site/maintenance settings |
-| GET | `/auto-sync-plans` | Trigger 1Papi price sync |
+| GET | `/auto-sync-plans` | Trigger 5stardata price sync |
 | ALL | `/admin-provider` | Provider plan management |
 | ALL | `/admin-momo-manage` | Manual MoMo payment approvals |
 
@@ -159,22 +159,22 @@ Run from the `backend/` directory:
 | `node scripts/create-admin.js` | Create or update the admin account |
 | `node scripts/run-all-pending-migrations.js` | Run all DB migrations (idempotent, safe to re-run) |
 | `node scripts/run-fix-migrations.js` | Rebuild missing indexes and DB views |
-| `node scripts/sync-provider-prices-v2.js` | Sync 1Papi plan prices into DB (fuzzy match) |
-| `node scripts/sync-provider-prices.js` | Sync 1Papi prices (exact match) |
+| `node scripts/sync-provider-prices-v2.js` | Sync 5stardata plan prices into DB (fuzzy match) |
+| `node scripts/sync-provider-prices.js` | Sync 5stardata prices (exact match) |
 | `node scripts/sync-guest-orders.js` | Poll stuck guest orders from provider |
 | `node scripts/activate-plans.js` | Enable all data plans |
 | `node scripts/cleanup-unpaid-purchases.js` | Remove stale unpaid purchase records |
 | `node scripts/clear-broadcasts.js` | Deactivate all active broadcasts |
-| `node scripts/test-provider.js` | Verify 1Papi API connection |
+| `node scripts/test-provider.js` | Verify 5stardata API connection |
 
 ---
 
-## Provider — 1Papi
+## Provider — 5stardata
 
-All data delivery runs through 1Papi exclusively.
+All data delivery runs through 5stardata exclusively.
 
 ```
-ONEPAPI_API_KEY=sk_live_...   ← set in backend/.env
+FIVESTARDATA_API_KEY=sk_live_...   ← set in backend/.env
 ```
 
 **Endpoints used:**
@@ -182,7 +182,7 @@ ONEPAPI_API_KEY=sk_live_...   ← set in backend/.env
 - `POST /buy` — place a data order
 - `GET /status?reference=...` — check order delivery status
 
-**Weekly auto-sync:** Every Sunday at midnight Ghana time, the server pulls fresh prices from 1Papi and updates the database automatically.
+**Weekly auto-sync:** Every Sunday at midnight Ghana time, the server pulls fresh prices from 5stardata and updates the database automatically.
 
 **Manual sync:** Hit `GET /api/auto-sync-plans` (admin auth required) or run `sync-provider-prices-v2.js`.
 
@@ -206,7 +206,7 @@ ONEPAPI_API_KEY=sk_live_...   ← set in backend/.env
 | `JWT_SECRET` | Yes | JWT signing secret (keep strong) |
 | `PAYSTACK_SECRET_KEY` | Yes | Paystack secret key |
 | `PAYSTACK_PUBLIC_KEY` | Yes | Paystack public key |
-| `ONEPAPI_API_KEY` | Yes | 1Papi API key |
+| `FIVESTARDATA_API_KEY` | Yes | 5stardata API key |
 | `FRONTEND_URL` | Yes | Allowed CORS origin (e.g. `https://yourdomain.com`) |
 | `SMTP_HOST` | Optional | SMTP server for emails |
 | `SMTP_PORT` | Optional | SMTP port (usually 587) |

@@ -265,7 +265,7 @@ const Analytics = () => {
                 <p className="text-dark-500 text-xs mt-1">From {summary.total_transactions || 0} data orders · {dateFilter}</p>
               </div>
 
-              {/* Cost — total sent/used from 1Papi account */}
+              {/* Cost — total sent/used from 5stardata account */}
               <div className="bg-dark-900/80 border border-red-500/20 rounded-2xl p-5">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-9 h-9 bg-red-500/10 rounded-xl flex items-center justify-center shrink-0">
@@ -274,7 +274,7 @@ const Analytics = () => {
                   <p className="text-dark-400 text-xs uppercase tracking-wider">Deposited to Provider</p>
                 </div>
                 <p className="text-3xl font-bold text-red-400">{formatCurrency(cost, true)}</p>
-                <p className="text-dark-500 text-xs mt-1">Deducted from 1Papi balance · {dateFilter}</p>
+                <p className="text-dark-500 text-xs mt-1">Deducted from 5stardata balance · {dateFilter}</p>
               </div>
 
               {/* Profit */}

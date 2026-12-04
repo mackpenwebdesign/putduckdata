@@ -35,7 +35,7 @@ export const handler = async (event) => {
     const envStatus = {
       database: !!(process.env.DATABASE_URL && process.env.DATABASE_URL.trim()),
       jwt_secret: !!(process.env.JWT_SECRET && process.env.JWT_SECRET.trim().length >= 16),
-      onepapi_key: !!(process.env.ONEPAPI_API_KEY && process.env.ONEPAPI_API_KEY.trim()),
+      fivestardata_key: !!((process.env.FIVESTARDATA_API_KEY || process.env.ONEPAPI_API_KEY || "").trim()),
       node_env: process.env.NODE_ENV || 'not set'
     };
 
@@ -59,7 +59,7 @@ export const handler = async (event) => {
         node_env: envStatus.node_env,
         database_set: envStatus.database,
         jwt_set: envStatus.jwt_secret,
-        onepapi_set: envStatus.onepapi_key,
+        fivestardata_set: envStatus.fivestardata_key,
         configured: allEnvConfigured
       },
       version: '1.0.0'

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Sync + Insert Missing Plans from 1Papi
+ * Sync + Insert Missing Plans from 5stardata
  * - Updates cost_price + provider_plan_id for existing plans
  * - Inserts new plans not yet in DB (price = cost * 1.20, validity = 90 days)
  * Run: cd backend && node --env-file=../.env scripts/sync-add-missing-plans.js

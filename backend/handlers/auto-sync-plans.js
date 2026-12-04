@@ -8,7 +8,7 @@ import {
 import { authenticateUser, hasRole, verifyAdminFromDB } from "../utils/auth.js";
 
 /**
- * Auto Sync Data Plans from 1Papi
+ * Auto Sync Data Plans from 5stardata
  * GET /api/auto-sync-plans — syncs cost_price and provider_plan_id (admin only)
  */
 
@@ -47,7 +47,7 @@ const normalizeNetwork = (network) => {
 };
 
 /**
- * 1Papi cost_price sync — called by HTTP handler and weekly cron
+ * 5stardata cost_price sync — called by HTTP handler and weekly cron
  */
 export const syncPricesCron = async (userId = null) => {
   const plans = await fetchPlans();

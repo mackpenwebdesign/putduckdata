@@ -224,6 +224,23 @@ export const handler = async (event) => {
         return errorResponse(400, "Payment was not successful");
       }
 
+      // Amount verification — paid (incl. fee) must cover the order amount.
+      // Compare in pesewas to avoid floating-point exploits.
+      const guestPaidPesewas = Math.round(paymentData.amount);
+      const guestExpectedPesewas = Math.round(parseFloat(transaction.amount) * 100);
+      if (guestPaidPesewas < guestExpectedPesewas) {
+        console.error("Guest payment amount mismatch:", {
+          reference,
+          paid: guestPaidPesewas,
+          expected: guestExpectedPesewas,
+        });
+        await executeQuery(
+          "UPDATE transactions SET status = 'failed', updated_at = CURRENT_TIMESTAMP WHERE reference = $1",
+          [reference]
+        );
+        return errorResponse(400, "Payment amount mismatch");
+      }
+
       // ── Payment confirmed successful → mark success atomically ────────────
       // Use row-level lock to prevent race conditions on concurrent requests
       const lockResult = await executeQuery(
